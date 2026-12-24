@@ -650,10 +650,10 @@ html.snap{scroll-snap-type:y proximity}
 .js .pohon img{visibility:hidden}html:not(.js) .pohon canvas{display:none}
 .js .akr,.js .pil,.js .buah{opacity:0}
 .js .akr,.js .pil{transform:translateY(9px);transition:opacity 1s ease-out,transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.js .akr{transition-delay:calc(1.3s + var(--i)*170ms)}
-.js .btg{transition-delay:2.3s}
-.js .pil:not(.btg){transition-delay:calc(4.1s + var(--i)*150ms)}
-.js .buah{transform:scale(.02);transform-box:fill-box;transform-origin:50% 0;transition:opacity .5s ease-out,transform 1.7s cubic-bezier(.22,.8,.28,1);transition-delay:calc(5.1s + var(--i)*190ms)}
+.js .akr{transition-delay:calc(.4s + var(--i)*170ms)}
+.js .btg{transition-delay:2.7s}
+.js .pil:not(.btg){transition-delay:calc(4.7s + var(--i)*150ms)}
+.js .buah{transform:scale(.02);transform-box:fill-box;transform-origin:50% 0;transition:opacity .5s ease-out,transform 1.7s cubic-bezier(.22,.8,.28,1);transition-delay:calc(5.7s + var(--i)*190ms)}
 .js .pohon.on .akr,.js .pohon.on .pil,.js .pohon.on .buah{opacity:1;transform:none}
 </style>
 </head>
@@ -990,12 +990,12 @@ html.snap{scroll-snap-type:y proximity}
   
   const ph = document.querySelector('.pohon'); if (ph) { const c = ph.querySelector('canvas'), z = c.getContext('2d'), Q = JSON.parse(ph.querySelector('script').textContent), I = [...ph.querySelectorAll('img')], W = 720, H = 1040;
     const kv = () => { const k = document.createElement('canvas'); k.width = W; k.height = H; return k; }, sm = kv(), sz = sm.getContext('2d'), ayun = u => .5 - Math.cos(Math.PI * u) / 2;
-    const ruas = (d, lama, mulai, lebar) => { const o = []; for (let i = 0; i < d.length; i += 5) { const p = d[i + 2]; if (p < 0) continue; const q = p * 5; o.push({ x: d[q], y: d[q + 1], X: d[i], Y: d[i + 1], w: d[i + 3] * 1.25 + lebar, a: d[q + 4] / 1000, b: d[i + 4] / 1000 }); }
+    const ruas = (d, lama, mulai, lebar, naik) => { const o = []; for (let i = 0; i < d.length; i += 5) { const p = d[i + 2]; if (p < 0) continue; const q = p * 5; o.push(naik ? { x: d[i], y: d[i + 1], X: d[q], Y: d[q + 1], w: d[i + 3] * 1.25 + lebar, a: 1 - d[i + 4] / 1000, b: 1 - d[q + 4] / 1000 } : { x: d[q], y: d[q + 1], X: d[i], Y: d[i + 1], w: d[i + 3] * 1.25 + lebar, a: d[q + 4] / 1000, b: d[i + 4] / 1000 }); }
       o.sort((a, b) => a.a - b.a); return { mulai, lama, o, k: 0, hidup: [], m: null, gambar(u, dt, g) { const maju = ayun(jepit(u)) * 1.001; while (this.k < o.length && o[this.k].a <= maju) { o[this.k].t = 0; this.hidup.push(o[this.k++]); }
         this.hidup = this.hidup.filter(s => { s.t += dt; const f = jepit((maju - s.a) / (s.b - s.a || .001)), l = s.w * (.16 + .84 * ayun(jepit(s.t / 1100))); g.lineWidth = l; g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x + (s.X - s.x) * f, s.y + (s.Y - s.y) * f); g.stroke(); return s.t < 1150 || f < 1; }); return u >= 1 && this.k >= o.length && !this.hidup.length; } }; };
     const daun = (d, lama, mulai) => { const o = []; for (let i = 0; i < d.length; i += 3) o.push([d[i + 2] / 1000, d[i], d[i + 1], 0]); o.sort((a, b) => a[0] - b[0]); return { mulai, lama, k: 0, hidup: [], m: null, gambar(u, dt, g) { const maju = ayun(jepit(u)) * 1.001; while (this.k < o.length && o[this.k][0] <= maju) this.hidup.push(o[this.k++]);
         this.hidup = this.hidup.filter(s => { s[3] += dt; const v = jepit(s[3] / 750); g.globalAlpha = .1 + v * .3; g.beginPath(); g.arc(s[1], s[2], 3 + 21 * mulus(v), 0, 6.2832); g.fill(); return v < 1; }); g.globalAlpha = 1; return u >= 1 && this.k >= o.length && !this.hidup.length; } }; };
-    const LP = [ruas(Q.a, 1900, 0, 5), ruas(Q.b, 2700, 1000, 6), daun(Q.d, 2300, 2700)]; let mulai = 0, dulu = 0;
+    const LP = [ruas(Q.a, 2000, 0, 5, true), ruas(Q.b, 2700, 1350, 6), daun(Q.d, 2300, 3050)]; let mulai = 0, dulu = 0;
     const tumbuh = t => { if (!mulai) { mulai = dulu = t; } const e = t - mulai, dt = Math.min(50, t - dulu); dulu = t; z.clearRect(0, 0, W, H); let sisa = false;
       LP.forEach((l, i) => { if (l.beres) return z.drawImage(I[i], 0, 0, W, H); sisa = true; if (e < l.mulai) return; if (!l.m) { l.m = kv(); l.g = l.m.getContext('2d'); l.g.lineCap = 'round'; } l.beres = l.gambar((e - l.mulai) / l.lama, dt, l.g);
         sz.globalCompositeOperation = 'copy'; sz.drawImage(l.m, 0, 0); sz.globalCompositeOperation = 'source-in'; sz.drawImage(I[i], 0, 0, W, H); z.drawImage(sm, 0, 0); });
