@@ -625,6 +625,13 @@ html.snap{scroll-snap-type:y proximity}
 .stat b{font-variant-numeric:tabular-nums}
 .js .henti.m,.js .hero-jump.m{opacity:1;transform:none}
 .js .hero-cincin #serbuk,.js .hero-jarum #serbuk{animation:nyala .5s .1s both}
+.cincin path{fill:none;stroke:url(#ag);stroke-width:18;stroke-linejoin:miter;filter:drop-shadow(0 0 3px #0d0a09) drop-shadow(0 0 9px #0d0a09)}
+.hero-berlian .hero-art,.hero-berlian .cincin,.hero-energi .hero-art,.hero-energi .cincin{display:none}
+.hero-berlian .hero-seni,.hero-energi .hero-seni{background:radial-gradient(circle at 50% 43%,rgba(217,154,63,.2),transparent 46%)}
+.js .hero-berlian #serbuk,.js .hero-energi #serbuk{animation:nyala .5s .1s both}
+
+.js .hero-simbol .ckanan{animation:nyala .9s .1s both;transform-origin:285px 130px}
+.js .hero-simbol .ckiri{animation:kiri 2s .7s cubic-bezier(.7,0,.1,1) both}
 </style>
 </head>
 <body>
@@ -955,7 +962,9 @@ html.snap{scroll-snap-type:y proximity}
   hero.classList.add('hero-' + mode);
   const ukur = () => { const w = cv.clientWidth, q = Math.min(2, devicePixelRatio || 1); cv.width = w * q; cv.height = cv.clientHeight * q; S = w * q / 1122; };
   const tepi = (a, b) => Math.max(0, Math.min(1, (b - 270) / 90, (935 - b) / 120, (a - 15) / 90, (1107 - a) / 90));
+  if (mode === 'simbol') { const c = hero.querySelector('.cincin'), ns = (p, d) => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', d); p.append(e); }; ns(c.querySelector('.ckanan'), 'M371 44L452 -37M388 -40H455V27'); ns(c.querySelector('.ckiri'), 'M135 252V368M82 312H188'); }
   const adegan = {
+    simbol() { return adegan.medan(); },
     medan() { const P = [[486, 600, 1], [636, 600, -1]], lahir = (o, awal) => { const s = o.s; do { o.x = 20 + A() * 1082; o.y = 285 + A() * 630; } while (P.some(p => Math.hypot(o.x - p[0], o.y - p[1]) < 138)); o.u = 0; o.m = 70 + A() * 150; o.v = 1.3 + A() * 2.2; o.g = 7 + A() * 13; if (awal) o.u = A() * o.m; return o; };
       const B = Array.from({ length: 220 }, (_, i) => lahir({ s: i % 2 ? 1 : -1 }, true));
       return () => { for (const o of B) { let ex = 0, ey = 0, dekat = 1e9; for (const [a, b, c] of P) { const dx = o.x - a, dy = o.y - b, r = Math.hypot(dx, dy); dekat = Math.min(dekat, r); ex += c * dx / r / r; ey += c * dy / r / r; }
@@ -963,18 +972,31 @@ html.snap{scroll-snap-type:y proximity}
           const n = Math.hypot(ex, ey) || 1; ex *= o.s / n; ey *= o.s / n; o.x += ex * o.v; o.y += ey * o.v; if (++o.u > o.m || dekat < 133 || tepi(o.x, o.y) <= 0) { lahir(o); continue; }
           x.strokeStyle = `rgba(252,232,184,${(Math.min(1, o.u / 22, (o.m - o.u) / 22) * tepi(o.x, o.y) * .95).toFixed(2)})`; x.lineWidth = 2.6 * S; x.beginPath(); x.moveTo(o.x * S, o.y * S); x.lineTo((o.x - ex * o.g) * S, (o.y - ey * o.g) * S); x.stroke(); } }; },
     
-    cincin() { const B = [], isi = (n, f) => { for (let i = 0; i < n; i++) { const [a, b, s] = f(); B.push({ a, b, s, x: A() * 1122, y: 280 + A() * 640, vx: 0, vy: 0, r: A() * TAU, g: 6 + A() * 8, c: A() < .16 ? 3 : A() < .5 ? 2 : A() < .75 ? 1 : 0, k: .012 + A() * .022, f: A() * TAU }); } };
+    berlian() { return adegan.cincin(true); },
+    cincin(kuat) { const B = [], isi = (n, f) => { for (let i = 0; i < n; i++) { const [a, b, s] = f(); B.push({ a, b, s, x: A() * 1122, y: 280 + A() * 640, vx: 0, vy: 0, r: A() * TAU, g: 6 + A() * 8, c: A() < .16 ? 3 : A() < .5 ? 2 : A() < .75 ? 1 : 0, k: .012 + A() * .022, f: A() * TAU }); } };
       isi(560, () => { const q = A() * TAU, r = 148 + (A() + A() - 1) * 17; return [561 + Math.cos(q) * r, 722 + Math.sin(q) * r, q + TAU / 4]; });
       const G = [[461, 392, 661, 392], [661, 392, 721, 458], [721, 458, 561, 592], [561, 592, 401, 458], [401, 458, 461, 392], [401, 458, 721, 458], [461, 392, 501, 458], [501, 458, 561, 392], [561, 392, 621, 458], [621, 458, 661, 392], [501, 458, 561, 592], [621, 458, 561, 592]], L = G.map((g, i) => Math.hypot(g[2] - g[0], g[3] - g[1]) * (i < 5 ? 1.7 : .8)), T = L.reduce((a, b) => a + b);
       isi(620, () => { let r = A() * T, i = 0; while ((r -= L[i]) > 0) i++; const g = G[i], u = A(), h = Math.atan2(g[3] - g[1], g[2] - g[0]), w = (A() + A() - 1) * (i < 5 ? 9 : 4); return [g[0] + (g[2] - g[0]) * u - Math.sin(h) * w, g[1] + (g[3] - g[1]) * u + Math.cos(h) * w, h]; });
-      const D = Array.from({ length: 260 }, () => ({ x: 20 + A() * 1082, y: 285 + A() * 630, g: 6 + A() * 9, f: A() * TAU })).filter(o => Math.hypot(o.x - 561, o.y - 722) > 190 && !(Math.abs(o.x - 561) < 190 && o.y > 360 && o.y < 610)); let lepas = 0;
+      const D = Array.from({ length: 260 }, () => ({ x: 20 + A() * 1082, y: 285 + A() * 630, g: 6 + A() * 9, f: A() * TAU })).filter(o => Math.hypot(o.x - 561, o.y - 722) > 190 && !(Math.abs(o.x - 561) < 190 && o.y > 360 && o.y < 610)); let lepas = 0; const M = []; const bebas = (a, b) => Math.hypot(a - 561, b - 722) > 182 && !(b > 376 && b < 600 && Math.abs(a - 561) < 176 - Math.max(0, b - 458) * 1.05);
+      const arahM = (a, b) => { const u = a - 561, v = b - 470, w = b - 760, p = u * u + v * v, q = u * u + w * w; return [u / p - u / q, v / p - w / q]; };
+      if (kuat) { D.length = 0; for (let i = 0; i < 9000 && D.length < 1500; i++) { const a = 15 + A() * 1092, b = 278 + A() * 650, [u, v] = arahM(a, b), n = Math.hypot(u, v), k = Math.min(1, n * 150) * tepi(a, b); if (bebas(a, b) && A() < k * 1.2 + .06) D.push({ x: a, y: b, g: 6 + A() * 9, e: Math.atan2(v, u) + (A() - .5) * .16, k, f: A() * TAU }); } for (let i = 0; i < 170; i++) M.push({ u: 1e9, m: 0 }); }
       return t => { const d = t - t0; if (d > 1200 && d - lepas > 9000) { lepas = d; for (const o of B) { const q = A() * TAU, v = 9 + A() * 20; o.vx += Math.cos(q) * v; o.vy += Math.sin(q) * v; } }
         const J = [new Path2D, new Path2D, new Path2D, new Path2D], R = new Path2D, on = d > 1200;
-        for (const o of D) { let e = Math.atan2(o.y - 392, o.x - 561) + Math.atan2(o.y - 870, o.x - 561) + Math.sin(t / 900 + o.f) * .12; const c = Math.cos(e) * o.g, s = Math.sin(e) * o.g; R.moveTo((o.x - c) * S, (o.y - s) * S); R.lineTo((o.x + c) * S, (o.y + s) * S); }
+        if (kuat) { const Q = [new Path2D, new Path2D, new Path2D], masuk = Math.min(1, d / 1800); for (const o of D) { const e = o.e + Math.sin(t / 900 + o.f) * .07, c = Math.cos(e) * o.g, s = Math.sin(e) * o.g, q = Q[o.k > .62 ? 2 : o.k > .3 ? 1 : 0]; q.moveTo((o.x - c) * S, (o.y - s) * S); q.lineTo((o.x + c) * S, (o.y + s) * S); } Q.forEach((q, i) => { x.globalAlpha = [.3, .55, .85][i] * masuk; x.strokeStyle = warna[[0, 1, 1][i]]; x.lineWidth = 2.3 * S; x.stroke(q); });
+          for (const o of M) { if (++o.u > o.m || !bebas(o.x, o.y) || tepi(o.x, o.y) <= 0) { do { o.x = 20 + A() * 1082; o.y = 285 + A() * 630; } while (!bebas(o.x, o.y)); o.u = 0; o.m = 60 + A() * 140; o.v = 1.4 + A() * 2.4; } const [u, v] = arahM(o.x, o.y), n = Math.hypot(u, v) || 1; o.x += u / n * o.v; o.y += v / n * o.v; x.globalAlpha = Math.max(0, Math.min(1, o.u / 20, (o.m - o.u) / 20) * tepi(o.x, o.y)) * masuk; x.strokeStyle = '#fbe8b8'; x.lineWidth = 2.5 * S; x.beginPath(); x.moveTo(o.x * S, o.y * S); x.lineTo((o.x - u / n * 15) * S, (o.y - v / n * 15) * S); x.stroke(); } x.globalAlpha = 1; }
+        else for (const o of D) { let e = Math.atan2(o.y - 392, o.x - 561) + Math.atan2(o.y - 870, o.x - 561) + Math.sin(t / 900 + o.f) * .12; const c = Math.cos(e) * o.g, s = Math.sin(e) * o.g; R.moveTo((o.x - c) * S, (o.y - s) * S); R.lineTo((o.x + c) * S, (o.y + s) * S); }
         for (const o of B) { let a = o.a, b = o.b; if (px) { const dx = px[0] - o.x, dy = px[1] - o.y, r = Math.hypot(dx, dy); if (r < 210) { const w = (1 - r / 210) ** 2 * 5; o.vx += dx / (r + 8) * w; o.vy += dy / (r + 8) * w; } }
           if (on) { o.vx += (a - o.x) * o.k; o.vy += (b - o.y) * o.k; } else { o.vx += (A() - .5) * .9; o.vy += (A() - .5) * .9; } o.vx *= .86; o.vy *= .86; o.x += o.vx; o.y += o.vy;
           const v = Math.hypot(o.vx, o.vy), arah = v > 1.6 ? Math.atan2(o.vy, o.vx) : o.s + Math.sin(t / 700 + o.f) * .16; o.r += Math.atan2(Math.sin(arah - o.r), Math.cos(arah - o.r)) * .22; const c = Math.cos(o.r) * o.g, s = Math.sin(o.r) * o.g, j = J[(o.c + (Math.sin(t / 420 + o.f * 3) > .93 ? 1 : 0)) & 3]; j.moveTo((o.x - c) * S, (o.y - s) * S); j.lineTo((o.x + c) * S, (o.y + s) * S); }
         x.globalAlpha = .38; x.strokeStyle = warna[1]; x.lineWidth = 2.2 * S; x.stroke(R); x.globalAlpha = 1; J.forEach((j, i) => { x.strokeStyle = warna[i]; x.lineWidth = 3.4 * S; x.stroke(j); }); }; },
+    
+    energi() { const lahir = (o, a) => { const s = A() < .5 ? 0 : Math.PI; o.r = a ? 90 + A() * 520 : 560 + A() * 90; o.q = s + (A() - .5) * 1.5; o.w = A() * TAU; o.l = 14 + A() * 30; o.v = .8 + A() * 1.1; o.c = A() < .2 ? 2 : A() < .6 ? 1 : 0; o.h = []; return o; }, B = Array.from({ length: 230 }, () => lahir({}, true)), W = ['226,140,128', '247,190,172', '255,226,205']; let cx = 561, cy = 600;
+      return t => { cx += ((px ? 561 + (px[0] - 561) * .35 : 561) - cx) * .06; cy += ((px ? 600 + (px[1] - 600) * .25 : 600) - cy) * .06;
+        for (const o of B) { const k = Math.max(0, 1 - o.r / 600); o.r -= o.v * (1 + k * 1.6); o.q += (.0022 + k * k * .034); const g = Math.sin(o.r / 46 + o.w + t / 1500) * o.l * (1 - k * .75), a = cx + Math.cos(o.q) * o.r - Math.sin(o.q) * g, b = cy + (Math.sin(o.q) * o.r + Math.cos(o.q) * g) * .62;
+          const H = o.h; H.push(a, b); if (H.length > 84) H.splice(0, 2); const N = H.length / 2, h = Math.min(1, (o.r - 26) / 50) * Math.min(1, N / 20) * (.4 + k * .6);
+          if (N > 6) for (let z = 0; z < 3; z++) { const p = Math.floor(N * z / 3), q = Math.min(N - 1, Math.floor(N * (z + 1) / 3)), e = tepi(H[q * 2], H[q * 2 + 1]) * h * [.18, .48, .95][z]; if (e < .02) continue; x.strokeStyle = `rgba(${W[o.c]},${e.toFixed(2)})`; x.lineWidth = (1.6 + z * .7 + k * 1.2) * S; x.beginPath(); x.moveTo(H[p * 2] * S, H[p * 2 + 1] * S); for (let y = p + 1; y <= q; y++) x.lineTo(H[y * 2] * S, H[y * 2 + 1] * S); x.stroke(); } if (o.r < 34) lahir(o); }
+        const n = 1 + Math.sin(t / 900) * .012, P = (u, v) => [(cx + u * n) * S, (cy + v * n) * S], F = (c, ...p) => { x.fillStyle = c; x.beginPath(); p.forEach((q, i) => i ? x.lineTo(...P(...q)) : x.moveTo(...P(...q))); x.closePath(); x.fill(); }, a = [0, -232], b = [0, 232], l = [-62, 0], r = [62, 0], m = [14, 12];
+        x.save(); x.shadowColor = 'rgba(255,205,110,.75)'; x.shadowBlur = 46 * S; F('#c79b55', a, r, b, l); x.restore(); F('#fff0c6', a, m, l); F('#b98c47', a, r, m); F('#d9b36c', l, m, b); F('#6f4f22', m, r, b); }; },
     
     jarum() { const B = []; for (let r = 0; r < 12; r++) for (let c = 0; c < 18; c++) { const a = 66 + c * 60 + (r % 2 ? 30 : 0), b = 292 + r * 56; if (a < 1080) B.push({ a, b, r: A() * TAU, v: 0 }); } let cx = 561, cy = 600;
       return t => { const d = t - t0, tx = px ? px[0] : 561 + Math.sin(d / 1900) * 230 * Math.min(1, Math.max(0, (d - 2600) / 1500)), ty = px ? px[1] : 600 + Math.sin(d / 1250) * 120 * Math.min(1, Math.max(0, (d - 2600) / 1500)); cx += (tx - cx) * .07; cy += (ty - cy) * .07;
