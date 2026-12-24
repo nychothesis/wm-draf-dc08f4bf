@@ -451,7 +451,7 @@ html,body{overflow-x:clip}
 .js .gerbang .ckiri{transform:translateX(calc((1 - var(--a))*-150px))}
 .js .gerbang .ckanan{transform:translateX(calc((1 - var(--a))*150px))}
 .js .g1{opacity:calc(.6 + var(--b)*.4)}
-.js .g2{opacity:var(--b);transform:translateY(calc((1 - var(--b))*46px));filter:blur(calc((1 - var(--b))*10px))}
+.js .g2{opacity:var(--b);transform:translateY(calc((1 - var(--b))*46px))}
 
 
 .awas{margin:0 0 14px;padding:14px 16px;border:1px solid rgba(224,200,143,.55);background:repeating-linear-gradient(-45deg,rgba(224,200,143,.1) 0 12px,transparent 12px 24px),#141315}
@@ -518,8 +518,8 @@ html:not(.js) .maju{display:none}
 .js .panel.m:not(.on){transform:translateY(48px)}
 
 .js .panel.m:has(.tumpuk){transform:none}
-.js .kata .w{display:inline-block;opacity:0;transform:translateY(.7em) rotate(3deg);filter:blur(8px);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1),filter .6s;transition-delay:calc(var(--i)*48ms + 80ms)}
-.js .kata.on .w{opacity:1;transform:none;filter:none}
+.js .kata .w{display:inline-block;opacity:0;transform:translateY(.7em) rotate(3deg);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*48ms + 80ms)}
+.js .kata.on .w{opacity:1;transform:none}
 
 .js .panel::after{--p:0px;transition:--p 1.3s .35s cubic-bezier(.16,1,.3,1)}
 .js .panel.on::after{--p:34px}
@@ -534,7 +534,8 @@ html:not(.js) .maju{display:none}
 .js #serbuk{animation:nyala 1.2s 1.5s both}
 @keyframes nyala{from{opacity:0;transform:scale(.82)}}
 .js .hero-poster .nama{animation:nama 1.2s .1s cubic-bezier(.16,1,.3,1) both}
-@keyframes nama{from{opacity:0;letter-spacing:1em;transform:translateX(-50%) scale(1.25);filter:blur(12px)}}
+@keyframes nama{from{opacity:0;transform:translateX(-50%) scale(1.25)}}
+
 .js .hero-poster.m,.js .pricebox.m{transform:none}
 .pricebox{scroll-margin-top:14px}
 .js .caranya{position:relative;overflow:hidden;animation:naik .9s 1.5s cubic-bezier(.16,1,.3,1) both}
@@ -572,8 +573,6 @@ html:not(.js) .maju{display:none}
 @keyframes apung{50%{transform:translateY(-9px)}}
 .js .mod img{transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .js .mod:hover img{transform:perspective(400px) rotateY(-16deg) scale(1.08)}
-.js .reveal .nama{animation:foil 5s ease-in-out infinite}
-@keyframes foil{50%{filter:drop-shadow(0 6px 14px rgba(0,0,0,.7)) brightness(1.28)}}
 .js details[open] p{animation:naik .5s cubic-bezier(.16,1,.3,1)}
 dialog[open]{animation:besar .35s cubic-bezier(.16,1,.3,1)}
 @keyframes besar{from{opacity:0;transform:scale(.86)}}
@@ -631,6 +630,7 @@ html.snap{scroll-snap-type:y proximity}
 .gerbang .cincin{width:min(68vw,310px)}
 .js .gerbang .ckanan{transform:none}
 .js .gerbang .ckiri{transform:translateX(calc((1 - var(--a))*-330px))}
+.tanpa{padding-inline:16px} 
 </style>
 </head>
 <body>
