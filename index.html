@@ -675,13 +675,31 @@ html.snap{scroll-snap-type:y proximity}
 .akui{margin-top:28px}
 .siapa{display:block;margin-bottom:2px;font:600 .95rem/1.3 "Oswald","Inter",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
 
-.enam{list-style:none;margin:16px 0 22px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.enam li{padding:16px 14px 17px;background:linear-gradient(165deg,rgba(224,200,143,.12),rgba(224,200,143,.02) 62%);border:1px solid rgba(224,200,143,.34)}
-.enam svg{display:block;width:34px;height:34px;margin:0 0 9px -3px;fill:none;stroke:var(--gold-soft);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.enam b{display:block;margin-bottom:5px;font:600 1.12rem/1.2 "Oswald","Inter",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--gold-soft)}
-.enam p{margin:0;font-size:.98rem;line-height:1.42;color:#ddd6c8}
+.lm-defs{position:absolute}
+.enam{list-style:none;margin:18px 0 26px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 10px}
+.enam li{text-align:center}
+.enam svg{display:block;width:min(118px,82%);height:auto;margin:0 auto 10px;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
+.enam b{display:block;font:600 1.16rem/1.2 "Oswald","Inter",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft)}
+.enam p{margin:3px auto 0;max-width:9.5em;font-size:1rem;line-height:1.35;color:#ddd6c8}
+.enam svg [class^=g-]{transform-box:fill-box;transform-origin:50% 50%}
+.js .enam:not(.liat) *{animation-play-state:paused!important}
+.js .g-angkat{animation:angkat 2.6s ease-in-out infinite}@keyframes angkat{50%{transform:translateY(-6px) rotate(-7deg)}}
+.js .g-detak{animation:detak 1.5s ease-in-out infinite}@keyframes detak{0%,45%,100%{transform:none}15%{transform:scale(1.12)}30%{transform:scale(.98)}}
+.js .g-muncul{animation:muncul 3s ease-in-out infinite}.js .g-muncul.dua{animation-delay:.5s}@keyframes muncul{0%,100%{transform:none}50%{transform:translateY(-4px)}}
+.js .g-naik{animation:muncul 3.2s ease-in-out infinite}
+.js .g-sinar{animation:sinar 2.8s ease-in-out infinite}@keyframes sinar{50%{opacity:.25}}
+.enam svg .g-api,.enam svg .g-api2{transform-origin:50% 100%}
+.js .g-api{animation:api 1.7s ease-in-out infinite}.js .g-api2{animation:api 1.1s ease-in-out infinite reverse}@keyframes api{0%,100%{transform:none}35%{transform:scale(1.05,.95) skewX(2deg)}70%{transform:scale(.96,1.06) skewX(-2deg)}}
+.bolong{display:block;width:calc(100% + 24px);margin:4px -12px 0;overflow:visible}
+.bolong text{font:600 14px "Oswald","Inter",sans-serif;letter-spacing:.08em;fill:#e9ddc2;transition:fill .4s}.bolong text.merah{fill:#ff7d81}
+.panel .tanya{margin-top:10px;font-size:1.5rem}
+
+ul.tanpa{list-style:none;margin:18px 0 0;padding:0 6px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+ul.tanpa li{font-size:.95rem;line-height:1.3;color:#cfc8ba}
+ul.tanpa li:before{content:"\2715";display:grid;place-items:center;width:30px;height:30px;margin:0 auto 8px;border:1.5px solid #c2484d;border-radius:50%;color:#ff7d81;font-size:.85rem;font-weight:900}
 .panel.block>h2+p.big.teori{letter-spacing:-.03em;color:var(--text);font-size:clamp(1.55rem,6.9vw,1.95rem);line-height:1.18}
 .panel.block h2.sambung{margin-top:56px;padding-top:40px;border-top:1px solid rgba(224,200,143,.4)}
+.tanpa-judul{margin:16px 0 0;font-weight:700;color:var(--text)}ul.tanpa{margin-top:10px}
 </style>
 </head>
 <body>
@@ -699,7 +717,8 @@ html.snap{scroll-snap-type:y proximity}
       <img class="nama" src="a/3219e2cd09975b.webp" alt="Wifey Magnet" width="1300" height="147">
       <h1 id="hero-title"><span class="lockup-sub lockup-long">Cara Jadi Cowo yang Attract <span class="hl">Wifey Material</span></span></h1>
       <p class="caranya">Dengan cara jadi PARADOX: <b>RIZZGOD</b> dan <b>WISE MAN</b> at the same time.</p>
-      <p class="tanpa">Tanpa harus sok sigma, tanpa harus jadi ATM berjalan + badut, tanpa trik manipulasi fuckboy.</p>
+      <p class="tanpa tanpa-judul">Tanpa harus:</p>
+      <ul class="tanpa"><li>Sok sigma</li><li>Jadi ATM berjalan + badut</li><li>Pakai trik manipulasi fuckboy</li></ul>
     </section>
     <div class="henti"><p class="henti-judul">Berhenti</p><p>buang duit, tenaga, dan waktu ke <b>cewe yang salah.</b></p><p>kehilangan cewe yang tepat karena <b>cara yang salah.</b></p></div>
     <a class="btn-primary hero-jump" href="#harga">Gw mau jadi wifey magnet</a>
@@ -777,18 +796,19 @@ html.snap{scroll-snap-type:y proximity}
     </section>
     
     <section class="panel stack block" aria-labelledby="h-enam">
-      <h2 id="h-enam">6 pilar rizz, <span class="em">dan semuanya sama-sama penting</span></h2>
-      <p class="isi">Konten rizz di luar sana bahas sedikit pilar doang.</p>
-      <ul class="enam">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v6M8 6.500v11M16 6.500v11M19 9v6M8 12h8"/></svg><b>Fisik</b><p>Badan sehat dan kuat, plus grooming dan cara lu berpakaian.</p></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.500S4.500 15 4.500 9.500A4 4 0 0 1 12 7.500a4 4 0 0 1 7.500 2C19.500 15 12 19.500 12 19.500Z"/></svg><b>Emosional</b><p>Kenal dan bisa ngolah emosi lu sendiri, plus empati ke orang lain.</p></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H9l-3 3v-3H4ZM17.500 9H20v8h-2v3l-3-3h-4"/></svg><b>Sosial</b><p>Bisa baca situasi, dan ngomongin apa pun dengan enak.</p></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.400 5 5.600.700-4.100 3.800 1.100 5.500-5-2.800L7 19l1.100-5.500L4 9.700 9.600 9Z"/></svg><b>Kompetensi</b><p>Jago di suatu hal: intelektual, musik, olahraga, bisnis.</p></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a8.500 8.500 0 1 0 0 17a8.500 8.500 0 1 0 0-17M15.500 8.500l-2 5-5 2 2-5Z"/></svg><b>Spiritual</b><p>Punya meaning, values yang beneran lu jalanin, dan integritas.</p></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c.500 3.500 5.500 5.500 5.500 10.500a5.500 5.500 0 0 1-11 0c0-2 1-3.500 2-4.500.300 1.500 1 2 1.700 2.200C9.700 8.500 10.500 5.500 12 3.500Z"/></svg><b>Seksual</b><p>Flirty, playful, punya sisi nakal, tapi dia tetep nyaman.</p></li>
+      <h2 id="h-enam">Padahal ada 6 pilar rizz, <span class="em">dan semuanya sama-sama penting</span></h2>
+      <p class="isi">Konten rizz di luar sana ga bahas pilar yang lengkap, makanya cetek dan bisa sesat.</p>
+      <svg class="lm-defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="lm-e" gradientUnits="userSpaceOnUse" x1="16" y1="16" x2="80" y2="80"><stop offset="0" stop-color="#fbeec6"/><stop offset=".4" stop-color="#d8b06a"/><stop offset=".62" stop-color="#f1dba6"/><stop offset="1" stop-color="#94682f"/></linearGradient><radialGradient id="lm-d" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#4a3618"/><stop offset=".7" stop-color="#1a1517"/><stop offset="1" stop-color="#0d0b0c"/></radialGradient><radialGradient id="lm-r"><stop offset="0" stop-color="#e8c06a" stop-opacity=".6"/><stop offset="1" stop-color="#c79b55" stop-opacity=".25"/></radialGradient></defs></svg><ul class="enam">
+        <li><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M15 3L81 3L93 15L93 81L81 93L15 93L3 81L3 15Z" fill="url(#lm-d)" stroke="url(#lm-e)" stroke-width="1.800"/><path d="M18 8L78 8L88 18L88 78L78 88L18 88L8 78L8 18Z" fill="none" stroke="#e0c88f" stroke-opacity=".3"/><g class="g-angkat" fill="url(#lm-e)"><rect x="20" y="36" width="8" height="24" rx="2"/><rect x="29" y="29" width="10" height="38" rx="2.500"/><rect x="39" y="44.500" width="18" height="7"/><rect x="57" y="29" width="10" height="38" rx="2.500"/><rect x="68" y="36" width="8" height="24" rx="2"/></g></svg><b>Fisik</b><p>Badan, grooming, gaya</p></li>
+        <li><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M15 3L81 3L93 15L93 81L81 93L15 93L3 81L3 15Z" fill="url(#lm-d)" stroke="url(#lm-e)" stroke-width="1.800"/><path d="M18 8L78 8L88 18L88 78L78 88L18 88L8 78L8 18Z" fill="none" stroke="#e0c88f" stroke-opacity=".3"/><g class="g-detak"><path d="M48 73C24 56 22 43 25 35c4-9 17-10 23 1c6-11 19-10 23-1c3 8 1 21-23 38Z" fill="url(#lm-e)"/><path d="M31 41c0-5 4-8 8-7" fill="none" stroke="#fff8e0" stroke-width="3" stroke-linecap="round" opacity=".8"/></g></svg><b>Emosional</b><p>Ngolah emosi dan empati</p></li>
+        <li><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M15 3L81 3L93 15L93 81L81 93L15 93L3 81L3 15Z" fill="url(#lm-d)" stroke="url(#lm-e)" stroke-width="1.800"/><path d="M18 8L78 8L88 18L88 78L78 88L18 88L8 78L8 18Z" fill="none" stroke="#e0c88f" stroke-opacity=".3"/><path class="g-muncul" d="M22 27h36a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H40l-10 9v-9h-8a4 4 0 0 1-4-4V31a4 4 0 0 1 4-4Z" fill="url(#lm-e)"/><g class="g-muncul dua"><path d="M46 44h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-5v8l-9-8H46a4 4 0 0 1-4-4V48a4 4 0 0 1 4-4Z" fill="#1a1617" stroke="url(#lm-e)" stroke-width="2.500"/><g fill="#f0dcaa"><circle cx="52" cy="55" r="2.600"/><circle cx="60" cy="55" r="2.600"/><circle cx="68" cy="55" r="2.600"/></g></g></svg><b>Sosial</b><p>Baca situasi, luwes ngobrol</p></li>
+        <li><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M15 3L81 3L93 15L93 81L81 93L15 93L3 81L3 15Z" fill="url(#lm-d)" stroke="url(#lm-e)" stroke-width="1.800"/><path d="M18 8L78 8L88 18L88 78L78 88L18 88L8 78L8 18Z" fill="none" stroke="#e0c88f" stroke-opacity=".3"/><g class="g-naik"><path d="M21 34l14 13 13-22 13 22 14-13-6 31H27Z" fill="url(#lm-e)"/><rect x="27" y="68" width="42" height="6" rx="1.500" fill="url(#lm-e)"/><g fill="#7a1a22"><circle cx="48" cy="55" r="4.500"/><circle cx="35.500" cy="57" r="2.800"/><circle cx="60.500" cy="57" r="2.800"/></g><g fill="#fff2cc"><circle cx="21" cy="33" r="3.200"/><circle cx="48" cy="24" r="3.600"/><circle cx="75" cy="33" r="3.200"/></g></g></svg><b>Kompetensi</b><p>Beneran jago di suatu hal</p></li>
+        <li><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M15 3L81 3L93 15L93 81L81 93L15 93L3 81L3 15Z" fill="url(#lm-d)" stroke="url(#lm-e)" stroke-width="1.800"/><path d="M18 8L78 8L88 18L88 78L78 88L18 88L8 78L8 18Z" fill="none" stroke="#e0c88f" stroke-opacity=".3"/><g class="g-sinar" stroke="#e0c88f" stroke-width="2" stroke-linecap="round"><path d="M24.0 40.0L19.0 40.0"/><path d="M25.8 30.8L21.2 28.9"/><path d="M31.0 23.0L27.5 19.5"/><path d="M38.8 17.8L36.9 13.2"/><path d="M48.0 16.0L48.0 11.0"/><path d="M57.2 17.8L59.1 13.2"/><path d="M65.0 23.0L68.5 19.5"/><path d="M70.2 30.8L74.8 28.9"/><path d="M72.0 40.0L77.0 40.0"/></g><g fill="url(#lm-e)" stroke="#1a1617" stroke-width="1.600"><path d="M48 70C39 58 39 46 48 38C57 46 57 58 48 70Z" transform="rotate(-66 48 70)"/><path d="M48 70C39 58 39 46 48 38C57 46 57 58 48 70Z" transform="rotate(66 48 70)"/><path d="M48 70C38 58 38 46 48 33C58 46 58 58 48 70Z" transform="rotate(-36 48 70)"/><path d="M48 70C38 58 38 46 48 33C58 46 58 58 48 70Z" transform="rotate(36 48 70)"/><path d="M48 70C37 58 37 46 48 28C59 46 59 58 48 70Z" transform="rotate(0 48 70)"/></g></svg><b>Spiritual</b><p>Meaning, values, integritas</p></li>
+        <li><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M15 3L81 3L93 15L93 81L81 93L15 93L3 81L3 15Z" fill="url(#lm-d)" stroke="url(#lm-e)" stroke-width="1.800"/><path d="M18 8L78 8L88 18L88 78L78 88L18 88L8 78L8 18Z" fill="none" stroke="#e0c88f" stroke-opacity=".3"/><g class="g-api"><path d="M49 18c3 13 21 21 21 39c0 13-10 20-22 20s-22-8-22-20c0-8 4-14 9-18c1 6 3 9 7 10c-3-12 0-23 7-31Z" fill="url(#lm-e)"/><path class="g-api2" d="M48 46c1 7 10 10 10 18c0 7-5 10-10 10s-10-4-10-10c0-5 3-7 5-9c0 3 2 4 3 5c-1-5 0-10 2-14Z" fill="#8c1d27"/></g></svg><b>Seksual</b><p>Flirty, tapi dia tetep nyaman</p></li>
       </ul>
-      <p class="big">Lu baru bener-bener rizzgod kalau udah punya 6-6nya. <span class="em">Punya lu yang bolong yang mana?</span></p>
-      
+      <p class="big center">Lu baru bener-bener mantep kalau udah punya 6-6nya.</p>
+      <svg class="bolong" viewBox="0 0 360 272" role="img" aria-label="Radar 6 pilar, gantian nunjukin pilar mana yang bolong"><g fill="none" stroke="#e0c88f" stroke-opacity=".22"><path d="M180.0 98.0L207.7 114.0L207.7 146.0L180.0 162.0L152.3 146.0L152.3 114.0Z"/><path d="M180.0 66.0L235.4 98.0L235.4 162.0L180.0 194.0L124.6 162.0L124.6 98.0Z"/><path d="M180.0 34.0L263.1 82.0L263.1 178.0L180.0 226.0L96.9 178.0L96.9 82.0Z"/><path d="M180 130L180.0 34.0"/><path d="M180 130L263.1 82.0"/><path d="M180 130L263.1 178.0"/><path d="M180 130L180.0 226.0"/><path d="M180 130L96.9 178.0"/><path d="M180 130L96.9 82.0"/></g><polygon class="bl-isi" points="180.0,46.0 195.6,121.0 252.7,172.0 180.0,214.0 107.3,172.0 107.3,88.0" fill="url(#lm-r)" stroke="#f0dcaa" stroke-width="2.500" stroke-linejoin="round"/><circle class="bl-titik" cx="195.6" cy="121.0" r="7" fill="#ff5a60"/><text x="180.0" y="22.0" text-anchor="middle">FISIK</text><text x="273.1" y="87.0" text-anchor="start">EMOSIONAL</text><text x="273.1" y="183.0" text-anchor="start">SOSIAL</text><text x="180.0" y="251.0" text-anchor="middle">KOMPETENSI</text><text x="86.9" y="183.0" text-anchor="end">SPIRITUAL</text><text x="86.9" y="87.0" text-anchor="end">SEKSUAL</text></svg>
+      <p class="big center tanya"><span class="em">Punya lu yang bolong yang mana?</span></p>
     </section>
     <section class="panel stack block" aria-labelledby="h-peta">
       <h2 id="h-peta">Makanya lu harus jadi <span class="em">rizzgod dan wise man at the same time.</span></h2>
@@ -982,7 +1002,11 @@ html.snap{scroll-snap-type:y proximity}
 
   
   $('.jalan .rel').forEach(r => { [...r.children].forEach(i => { const c = i.cloneNode(true); [c, ...c.querySelectorAll('img')].forEach(x => { x.alt = ''; x.tabIndex = -1; }); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; r.append(c); }); });
-  { const o = new IntersectionObserver(e => e.forEach(x => x.target.classList.toggle('liat', x.isIntersecting))); $('.btn-primary, .caranya, .pm, .paket, .gunung').forEach(e => o.observe(e)); }
+  { const o = new IntersectionObserver(e => e.forEach(x => x.target.classList.toggle('liat', x.isIntersecting))); $('.btn-primary, .caranya, .pm, .paket, .enam').forEach(e => o.observe(e)); }
+  
+  { const s = document.querySelector('.bolong'), g = s.querySelector('polygon'), c = s.querySelector('circle'), L = [...s.querySelectorAll('text')], R = [84, 18, 84, 84, 84, 84], N = [78, 88, 72, 90, 80, 86]; let k = 1, liat = false, ganti = 0;
+    const P = (i, q) => [180 + Math.sin(i * Math.PI / 3) * q, 130 - Math.cos(i * Math.PI / 3) * q], f = t => { if (!liat) return; if (!ganti) ganti = t; if (t - ganti > 2300) { k = (k + 1 + (Math.random() * 4 | 0)) % 6; ganti = t; } R.forEach((v, i) => R[i] += ((i === k ? 18 : N[i]) - v) * .07); g.setAttribute('points', R.map((v, i) => P(i, v).map(x => x.toFixed(1)).join()).join(' ')); const [x, y] = P(k, R[k]); c.setAttribute('cx', x); c.setAttribute('cy', y); L.forEach((e, i) => e.classList.toggle('merah', i === k)); requestAnimationFrame(f); };
+    new IntersectionObserver(e => { const v = e[0].isIntersecting; if (v && !liat) { liat = true; ganti = 0; requestAnimationFrame(f); } liat = v; }).observe(s); }
   
   { const o = new IntersectionObserver(e => e.forEach(x => { if (!x.isIntersecting) return; o.unobserve(x.target); x.target.querySelectorAll('img').forEach(i => i.loading = 'eager'); }), { rootMargin: '1500px 0px' }); $('.jalan, .layar, .pohon').forEach(e => o.observe(e)); }
   
