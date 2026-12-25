@@ -750,11 +750,6 @@ html:not(.js) .kisah{height:auto}html:not(.js) .lekat{position:static}html:not(.
 .js .pohon.gundul :is(.pil,.btg,.buah){opacity:0;transition:opacity .35s}
 .js .pohon.gundul .kosong{opacity:1;transition:opacity .5s .8s}
 
-.dalem{margin:0;display:grid;gap:0}
-.dalem div{display:grid;grid-template-columns:98px 1fr;gap:12px;padding:10px 2px;border-top:1px solid rgba(224,200,143,.2)}
-.dalem dt{font-weight:800;color:var(--gold-soft);font-size:1rem}
-.dalem dd{margin:0;font-size:1rem;line-height:1.4;color:#e2dccf}
-
 .nyata li.lebar{grid-column:1/-1}
 .nyata .tiap{margin:18px 0 10px;text-align:center;font-size:1rem;color:#cfc8ba}
 .nyata .asli{margin:16px 0 0;padding-top:15px;border-top:1px solid rgba(224,200,143,.3);text-align:center;font-size:1.1rem;font-weight:800;line-height:1.4;color:var(--text)}
@@ -765,11 +760,16 @@ html:not(.js) .kisah{height:auto}html:not(.js) .lekat{position:static}html:not(.
 .bukan strong{display:block;font-size:1.1rem;font-weight:800;color:var(--text)}
 .lapis + .isi{margin-top:20px}
 
-.detail{margin:26px 0 8px;text-align:center}
-.detail .big{margin:0 0 8px}
-.detail .tiap{margin:0 0 14px;font-size:1rem;line-height:1.5;color:#cfc8ba}
-.detail ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.detail li{padding:9px 14px;border:1px solid rgba(224,200,143,.45);background:rgba(224,200,143,.07);font-size:1rem;font-weight:700;color:#f3e4bb}
+.tigalapis{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tigalapis li{padding:14px 16px;border:1px solid rgba(224,200,143,.3);background:#141113}
+.tigalapis b{display:block;margin-bottom:4px;font-size:1.12rem;font-weight:800;color:var(--gold-soft)}
+.tigalapis p{margin:0;font-size:1rem;line-height:1.45;color:#dcd5c7}
+.tigalapis .inti{padding:18px 16px;border:0;background:linear-gradient(120deg,#c79b55,#f3dfae 45%,#d3ab66)}
+.tigalapis .inti b{font-size:1.3rem;color:#1c1206}
+.tigalapis .inti p,.tigalapis .inti strong{color:#2a1c0a}
+.nyata .contek{margin:20px 0 0;text-align:center;font-size:1.25rem;font-weight:800;line-height:1.35;color:var(--text)}
+.nyata .tigalapis li p{font-weight:500}
+.nyata .tigalapis li strong{font-weight:900}
 </style>
 </head>
 <body>
@@ -916,17 +916,18 @@ html:not(.js) .kisah{height:auto}html:not(.js) .lekat{position:static}html:not(.
       <div class="nyata">
         <p class="big center">Dan ini BUKAN ngawang-ngawang. <span class="em">Practical as fuck.</span></p>
         <ul><li>Cara buka obrolan</li><li>Chat harus bales apa</li><li>Kapan ngajak ketemu</li><li>Pas ketemu ngapain</li><li class="lebar">Cara bangun hubungan ke depannya</li></ul>
-        <p class="tiap">Dan tiap bagiannya dibahas sampe dalem:</p>
-        <dl class="dalem"><div><dt>What to do</dt><dd>Apa yang lu lakuin</dd></div><div><dt>Mindset</dt><dd>Apa yang ada di kepala lu pas ngelakuin itu</dd></div><div><dt>Filosofi</dt><dd>Kenapa itu works, sampe mendarah daging</dd></div></dl>
-        <p class="asli">Dari <span class="em">PENGALAMAN ASLI</span> seorang rizzgod <img class="emo" src="data:image/webp;base64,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" alt="🤘🏽" width="64" height="64"></p>
+        <p class="tiap">Tiap jawabannya gw bedah 3 lapis:</p>
+        <ol class="tigalapis">
+          <li><b>What to do</b><p>Yang lu praktekin di real life.</p></li>
+          <li class="inti"><b>Mindset & filosofi</b><p><strong>Ini yang nomor 1.</strong> Dua cowo bisa ngelakuin hal yang sama persis, tapi hasilnya beda. Bedanya di aura.</p></li>
+          <li><b>Breakdown Nychothesis</b><p>Kenapa itu works, dari psikologi, body language, pemilihan kata, sampe kultur Barat vs Timur.</p></li>
+        </ol>
+        <p class="contek">Template chat bisa lu contek. <span class="em">Aura ga bisa.</span></p>
+        <p class="asli">Dari <span class="em">PENGALAMAN ASLI</span> seorang rizzgod <img class="emo" src="data:image/webp;base64,UklGRowIAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSD8DAAABoEXb2iFJ+iIq2bZt27Zt27Zt97Bt27Zt27YR+O9D4I/4Y61+jogJoD/ZKGVH/j9zxoxx9ZLL3ki86DNMf1/rE8sDvlKbdFgrSxMJJzV9BdtsYXTR0l0H58/2onXReXAktlgR88H9ModY4Z18P6uKFfkgn1JHrNBWvo9FxZL+57ubUizqwbjWhgRro3FNJ8ErfOPqKVqGhzyfSovmn89zPI5o8gye3VFEC85nHAdjikZpeh/XrNi1xVV8whElW6NbHMjkk8mLSbaaHUxPXh1oNpq8KcfJs9Fsf9FEPuFC6ZrNPf1aN8OHK4tapw+JJJdc9eAXOJUHK0rK4lR+AkefVBYm2Wk4fDqZKF00p7QugoQ2wvGNITFS3HHuTgoxSnx27kspMdrqzrEOYkyBi/9IIkTd48aRmCJkeerGq9wiNFPc0DsK4JsHAB8e8/1WAWBFwDW53ivD5iV8F48b3jWV3ar1FAB+NJrAt76LCgAvGkjulH0A474Y3flmpbxkwLPqrmS7BOO3+tSZb6bUWzXgZl4HJItE22DUZ0WmLnwzKPYqZsD+5Fw5JtWJZIi5QDdoyxMSDeNb6qPkG3UDWxHHEKvdqCSGJFXn4Nu/ySSKN0MBgG9/xSWSZvIdjU6UeP5PANAWJKKILGtUtV/laERV7r/WT7+7MK7NTg0AbrUIxcicLP4RvscZSaYoXR4BgHao13/3nl3Ew+vZiGr+xPc6S8E0APg0p2j1/vufX9v+hU8d3XnusEqFSq/8BgAMGNKL4U0uogIvwRZug1G/0Dn1gK8MDv9UwL6/7ZO+3y0GAGzuHuB8UiJ/3+9QFZPfNy9cf83g7utr52+rBvzW8bImEVG43yMNnlSuNpAN5M/c8YQHlE1NU8pkme+GB7A3OVlH3QAvsjERVmkfegKHY1klvOSNhX4reYIn3pYlm+kuOPP9xo51q1atWrV654NfDqhjAnao1FXGozw/OKl6yshB08gZmsy9+JHZ+zUvFtnPOGDTldefv3758vHNg/P7lw9vlD26RLZ9CUv2XHDg2qM3Hz59+vDs9NwGMYg7nDhnifJlSxfJlS5+VD8564uWJEPuQsWLF8oS10eiSpKtP1QAVlA4ICYFAADQGACdASpAAEAAPikQhUIhoQx9VtoMAUJQFwAfgB+gH8AOhI9plvc/MTrD9u/DPLcIKhAfl/odPVv5gP07/Zn3ufQt/l/SS6lzeRP7/51+aAfx3s4/uPhH4ZPVMiQl/ftlx+d/4jvl9sd6E6SPGH6D3+15dPqb2Bv1h/5nTAeyT+mbjZNaG+mK9p0M2/0Nb7nhdMZnWOZcQNkCPgbAXyWl485CwhvciXuba6y995boUNH+p+v+Bhuq1qpgQr+mV0iA5vuq3gN19tLQNESR0gAA/v8G8VbzY/qV5X737ZMh+5JpfUyk8T4tQBGjAM2/WdFb+Jf+uX/PpWqsc02f80TPPzpX+sgMHsuzjN0ZSj9jlKNPYFPz49MRiFLrgqYgfpzzuSkvL2N9tPSQVycowRrYMsC6K5BXco4Znrxj7i1sMhYxFnkhRvJqJlylp0Givhti0N9ZbNYERt/9k9/R8R3rHkYPbxD32cWaR4eE+T54gYEdS23luOExjASWZXQbiLUyfyrB4V15HsNxhEZeFvFTBguI0OuF1VHVDSiOxnhA0D+UhdK0rBVsS7Cn/3ButClprr0WL5rifH/5YFIgLfTf19AH1UqdVrrg5Nu7l/Xb/iX3/vxVzDPS0seu12y4FlXohvmqTrV2VzMI4M6YISbohXhK/iOK+qnxgH8eNQeyvXf2/1bBGlYvT+Nu3cawMv23hDAJB8lOa/q2CjHlPwUk5w/lZ7Wstc1NHfxm4rNbMLglbeBEdksypsuSP7U5vlnpBXf2cja/oCGDVghHHtDFDXPLsbPnWhLqsIrUTlhgeTMv9e7Y9+vpmojVMcwwGE2rAaq8d6ZmJ4an6ZLImV64KBGK2f/7e8PWEv+T4r4Ikhjtu7NxRIJImzH+AQNm0f1jOb0SAB2dIf5WKDCt/8oqbK0jZM8N3DvBXLQW4w42bTPTFF/Jkq4hoYsGY95GfQPeWrZSX+Dbm/sC9HfyvmAD68Dj4ZazSwXeEi3R0RqwnBszpHnlDpDeutBh8C8qop+NpP9LjVwzAft6FTR8//XekN4zbjyAz3izJdtu7Lf5YbZ7kYSTUevPKS55Nfo91HCa+D9dTq/QRmixNYRPtqeyali9CMkCX3sjhdpWRS3MBqDLp2uen/TGDcKKvHep62zNmuuCI//LbJPwdIoSmgNtzFQk+TcxvsAo+6qCx0e938ArDXzWDJLZYDxWJ1GmR0INKY/cj3K3xf+v72m1/hlXs8zP/Xwv+nyQrt0wuYcfn9/54dvbMZkrCmEYTGlpSt0h3UvpCeJLxt73H/kU/OPz8Sa180cn+AlxZcV98rpyVPJ36iwbS2xPHPDSAi2tM9860gmDlWRIM+0rC157ooSW/rmFTQj7N/G0rD+5sOSFgJwi3DBs/EaQNdZz3vCoKcV3U+MEp0G2y4wKrPkSjb671yIZHlB2Yekv6OPfU71ks4eGQx8ci9e3v/jyqxmH78V9qyIU2u7a8JUkU6SZZdit523xbzbkCnjfgs1wiVIQ+NqFcGbNYfFwlNotzVUFdxAi2J+OYZgc+1pgV6uxR8R8KkMZuvaIaO9ovttiqnPL+KQlntYqXGbLIB2kmiFqTgVtkXtAi5MveyvunXwJu7U9xP+qFYF9vdiySvOfbghZGCg4HR5+u0o3OUyu0yWtr+Cuv4n+93ptsEfHW+l6Yr1rVzsol4ArsHnmmwdEn0CaWXGfaHqXW1GVHY/Jd8BIb9Tvj5XjjcehDJpLZ8VF9zkf2geTPgAA" alt="🧘🏽" width="64" height="64"></p>
       </div>
       <p class="big center">Ini ga bakal lu dapetin dari:</p>
-      <ul class="bukan"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16" stroke="#ff4b52" stroke-width="3.6" stroke-linecap="round"/></svg><p><strong>Tips di luar sana</strong>Practical doang, tapi mindset dan filosofinya busuk.</p></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16" stroke="#ff4b52" stroke-width="3.6" stroke-linecap="round"/></svg><p><strong>AI</strong>Jago soal data dan matematika. Tapi ini soal manusia, dan dia ga pernah ada di satu ruangan sama cewe.</p></li></ul>
-      <div class="detail">
-        <p class="big center"><span class="em">Lived experiences & wisdom</span> ga bisa digantiin.</p>
-        <p class="tiap">Mindset, filosofi, dan psikologi yang semuanya practical, sampe sedetail ini:</p>
-        <ul><li>Baca situasi</li><li>Body language</li><li>Eye contact</li><li>Pemilihan kata, dan kenapa</li><li>Kultur Barat vs Timur</li></ul>
-      </div>
+      <ul class="bukan"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16" stroke="#ff4b52" stroke-width="3.6" stroke-linecap="round"/></svg><p><strong>Tips di luar sana</strong>Practical doang, tapi mindset dan filosofinya busuk.</p></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16" stroke="#ff4b52" stroke-width="3.6" stroke-linecap="round"/></svg><p><strong>AI got no RIZZ</strong>Jago soal data dan matematika. Tapi dia ga pernah ada di satu ruangan sama cewe.</p></li></ul>
+      <p class="big center"><span class="em">Lived experiences & wisdom</span> ga bisa digantiin.</p>
       <p class="tantang center">Coba cari di tempat lain, <span class="em">ada ga yang kayak gini?</span></p>
     </section>
     <a class="btn-primary hero-jump" href="#harga">Gw mau jadi wifey magnet</a>
