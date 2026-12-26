@@ -459,17 +459,10 @@ html,body{overflow-x:clip}
 .awas p{font-weight:700;font-size:1.06rem;line-height:1.45}
 
 
-.layar{list-style:none;display:grid;gap:14px}
-.kartu>div{display:grid;gap:8px;padding:8px;border:1px solid rgba(224,200,143,.42);background:#101012;box-shadow:0 22px 44px rgba(0,0,0,.62)}
+.layar{list-style:none;display:grid;gap:10px;margin:10px -12px 6px}
+.kartu>div{display:grid;gap:8px;padding:8px;border:1px solid rgba(224,200,143,.42);background:#101012}
 .kartu img{display:block;width:100%;height:auto;cursor:zoom-in}
 .kartu .cap{padding:2px 4px 0;font-size:.98rem;font-weight:800;color:var(--gold-soft)}
-.js .tumpuk{--l:min(68vh,calc(var(--m)*min(100vw - 48px,440px) + 84px));margin:10px -12px 6px;height:calc(var(--l) + (var(--n) - 1)*var(--s,34vh))}
-.js .layar{position:sticky;top:calc((100vh - var(--l))/2);top:calc((100svh - var(--l))/2);height:var(--l);display:block}
-.js .kartu{position:absolute;inset:0 0 26px;display:grid;place-items:center;pointer-events:none;will-change:transform,opacity}
-.js .kartu>div{width:min(100%,calc((68vh - 74px)/var(--r)),440px);width:min(100%,calc((68svh - 74px)/var(--r)),440px);pointer-events:auto}
-.titik{position:absolute;inset:auto 0 0;display:flex;justify-content:center;gap:7px}
-.titik i{width:7px;height:7px;border:1px solid var(--gold-soft);transform:rotate(45deg);opacity:.5;transition:.3s}
-.titik i.nyala{background:var(--gold-soft);opacity:1}
 
 
 .jalan{margin:12px -30px 0;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -515,8 +508,6 @@ html:not(.js) .maju{display:none}
 .js .m.geser:nth-child(even){transform:translateX(38px)}
 .js .m.on,.js .m.geser.on{opacity:1;transform:none}
 .js .panel.m:not(.on){transform:translateY(48px)}
-
-.js .panel.m:has(.tumpuk){transform:none}
 .js .kata .w{display:inline-block;opacity:0;transform:translateY(.7em) rotate(3deg);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*48ms + 80ms)}
 .js .kata.on .w{opacity:1;transform:none}
 
@@ -586,28 +577,9 @@ dialog[open]{animation:besar .35s cubic-bezier(.16,1,.3,1)}
 .isi{font-size:1.14rem}
 
 
-.js .tumpuk.dek{height:auto}
-.js .dek .layar{position:relative;top:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.js .dek .kartu>div{width:min(100%,calc((68svh - 74px)/var(--r,1.2)),440px)}
-.js .dek .kartu img{-webkit-user-drag:none;-webkit-touch-callout:none}
-.geser-lagi{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;padding:13px 22px;border:1px solid currentColor;background:rgba(224,200,143,.1);color:var(--gold-soft,var(--aksen));font-family:inherit;font-size:1.02rem;font-weight:800;cursor:pointer}
-.geser-lagi span{font-weight:600;opacity:.7}
-
-.jari{position:absolute;z-index:99;left:50%;bottom:16%;display:none;align-items:center;gap:6px;padding:9px 15px;background:rgba(13,12,13,.88);border:1px solid var(--gold-soft,var(--aksen));color:#fff;font-size:.95rem;font-weight:800;pointer-events:none}
-.jari svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
-.ajak .jari{display:flex;animation:sapu 1.9s ease-in-out infinite}.udah .jari{display:none}
-@keyframes sapu{0%{transform:translateX(20%);opacity:0}18%{opacity:1}72%{transform:translateX(-125%);opacity:1}100%{transform:translateX(-135%);opacity:0}}
-.ajak .kartu>div{animation:intip 3.2s ease-in-out infinite}
-@keyframes intip{0%,55%,100%{translate:0}25%{translate:-22px}40%{translate:-14px}}
-
 img.emo{display:inline-block!important;width:1.18em!important;height:1.18em!important;vertical-align:-.22em;border:0!important}
 .js .kata .emo{opacity:0;transition:opacity .6s .7s}.js .kata.on .emo{opacity:1}
-
-.titik{display:none}
 .duo figure,.duo figure:first-child,.duo figure:last-child{border:1px solid var(--gold-soft)}
-.js .tumpuk{position:relative}
-.henti-scroll{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
-html.snap{scroll-snap-type:y proximity}
 
 .jalan.chat{margin-top:8px}
 .jalan .kc{flex:none;width:236px;display:grid;gap:6px;padding:6px;border:1px solid rgba(224,200,143,.35);background:#101012}
@@ -849,17 +821,15 @@ html:not(.js) .kisah{height:auto}html:not(.js) .lekat{position:static}html:not(.
     
     <section class="panel stack block" aria-label="Chat dari cewe">
       <div class="awas"><b>WARNING</b><p>Ini bakal keliatan kayak NPD <img class="emo" src="data:image/webp;base64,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" alt="💀" width="64" height="64"> Tapi gw cuma mau prove my point aja, izin <img class="emo" src="data:image/webp;base64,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" alt="🙏🏽" width="64" height="64"></p></div>
-      <p class="kecil">"Cin" atau "Ocin" itu panggilan gw ("Nico" dibalik jadi "Ocin" wkwk) <img class="emo" src="data:image/webp;base64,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" alt="😅" width="64" height="64"></p>
-      <div class="tumpuk" style="--m:1.256;--n:6">
-        <ul class="layar" aria-label="Chat dari cewe">
-          <li class="kartu" style="--r:0.967"><div><img loading="lazy" src="a/0d62121e53ff04.webp" alt="Tangkapan layar chat, nama dan muka disensor" width="900" height="198"><img loading="lazy" src="a/f4d1d3b75aafcb.webp" alt="Tangkapan layar chat, nama dan muka disensor" width="720" height="516"></div></li>
-          <li class="kartu" style="--r:1.019"><div><img loading="lazy" src="a/344b7d640ea7d4.webp" alt="Tangkapan layar chat, nama dan muka disensor" width="720" height="734"></div></li>
-          <li class="kartu" style="--r:0.875"><div><img loading="lazy" src="a/d90354c6981782.webp" alt="Tangkapan layar chat, nama dan muka disensor" width="720" height="630"></div></li>
-          <li class="kartu" style="--r:1.103"><div><img loading="lazy" src="a/1c692d225f0081.webp" alt="Tangkapan layar chat, nama dan muka disensor" width="720" height="794"></div></li>
-          <li class="kartu" style="--r:1.237"><div><img loading="lazy" src="a/eeee9a53ae6ce0.webp" alt="Tangkapan layar chat, nama dan muka disensor" width="720" height="140"><img loading="lazy" src="a/e6e6225dc83b03.webp" alt="Tangkapan layar chat, nama dan muka disensor" width="720" height="729"></div></li>
-          <li class="kartu" style="--r:1.256"><div><img loading="lazy" src="a/858f08ea496887.webp" alt="Tangkapan layar chat, nama dan muka disensor" width="720" height="904"></div></li>
-        </ul>
-      </div>
+      <p class="kecil">"Nicholas", "Cin", atau "Ocin" itu gw ("Nico" dibalik jadi "Ocin" wkwk) <img class="emo" src="data:image/webp;base64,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" alt="😅" width="64" height="64"></p>
+      <ul class="layar" aria-label="Chat dari cewe">
+          <li class="kartu"><div><img loading="lazy" src="a/0d62121e53ff04.webp" alt="Tangkapan layar chat, nama dan muka disensor" width="900" height="198"><img loading="lazy" src="a/f4d1d3b75aafcb.webp" alt="Tangkapan layar chat, nama dan muka disensor" width="720" height="516"></div></li>
+          <li class="kartu"><div><img loading="lazy" src="a/344b7d640ea7d4.webp" alt="Tangkapan layar chat, nama dan muka disensor" width="720" height="734"></div></li>
+          <li class="kartu"><div><img loading="lazy" src="a/d90354c6981782.webp" alt="Tangkapan layar chat, nama dan muka disensor" width="720" height="630"></div></li>
+          <li class="kartu"><div><img loading="lazy" src="a/1c692d225f0081.webp" alt="Tangkapan layar chat, nama dan muka disensor" width="720" height="794"></div></li>
+          <li class="kartu"><div><img loading="lazy" src="a/eeee9a53ae6ce0.webp" alt="Tangkapan layar chat, nama dan muka disensor" width="720" height="140"><img loading="lazy" src="a/e6e6225dc83b03.webp" alt="Tangkapan layar chat, nama dan muka disensor" width="720" height="729"></div></li>
+          <li class="kartu"><div><img loading="lazy" src="a/858f08ea496887.webp" alt="Tangkapan layar chat, nama dan muka disensor" width="720" height="904"></div></li>
+      </ul>
       <p class="big center">Ini baru yang di chat. Real life-nya? <span class="em">Lebih gila lagi, cuma ga bisa di-screenshot aja wkwk.</span></p>
     </section>
 
@@ -1113,7 +1083,7 @@ html:not(.js) .kisah{height:auto}html:not(.js) .lekat{position:static}html:not(.
   });
   
   $('.henti, .kutip, .panel, .pricebox, .tutup, .awas, .isi, .kecil, h3, .gunung, .bayi, .bayi-nama, .gw-intro, .peta, .guarantee, .jalan, .hero-jump, .wa-btn, .paket').forEach(e => e.classList.add('m'));
-  $('.pain-list, .yes-list, .lens-cards, .lapis, .enam, .mods, .duo, .testi, .acak, .isi-paket').forEach(g => [...g.children].forEach((e, i) => { e.classList.add('m', 'geser'); e.style.setProperty('--d', Math.min(i, 5) * 90 + 'ms'); }));
+  $('.pain-list, .layar, .yes-list, .lens-cards, .lapis, .enam, .mods, .duo, .testi, .acak, .isi-paket').forEach(g => [...g.children].forEach((e, i) => { e.classList.add('m', 'geser'); e.style.setProperty('--d', Math.min(i, 5) * 90 + 'ms'); }));
   const angka = e => { const a = +e.dataset.dari || 0, b = +e.dataset.hitung, t0 = performance.now(), T = 1700;
     const f = t => { const p = Math.min(1, (t - t0) / T), q = 1 - (1 - p) ** 4; e.textContent = (e.dataset.awal || '') + Math.round(a + (b - a) * q).toLocaleString('id-ID') + (e.dataset.akhir || ''); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
   const io = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; io.unobserve(x.target); x.target.classList.add('on'); if (x.target.dataset.hitung) angka(x.target); }), { rootMargin: '0px 0px -9% 0px' });
@@ -1152,43 +1122,10 @@ html:not(.js) .kisah{height:auto}html:not(.js) .lekat{position:static}html:not(.
 
   
   const jepit = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mulus = t => 1 - (1 - t) ** 3;
-  const piles = $('.tumpuk').map(el => ({ el, l: el.firstElementChild, k: [...el.querySelectorAll('.kartu')] }));
-  piles.forEach(p => { const t = document.createElement('div'); t.className = 'titik'; t.setAttribute('aria-hidden', 'true'); p.k.forEach(() => t.append(document.createElement('i'))); p.l.append(t); p.t = [...t.children]; });
-
-  
-  const dek = p => { const { el, l, k, t } = p, N = k.length; let i = 0, x0 = 0, y0 = 0, dx = 0, geser = false, sentuh = false, timer = 0;
-    el.classList.add('dek');
-    const taro = (tarik = 0, cepet = false) => k.forEach((c, j) => { const d = (j - i + N) % N, s = j % 2 ? 1 : -1, buang = d === N - 1 && N > 3;
-      c.style.transition = cepet ? 'none' : 'transform .55s cubic-bezier(.16,1,.3,1),opacity .4s'; c.style.zIndex = buang ? N + 1 : N - d;
-      c.style.transform = d === 0 ? `translate3d(${tarik}px,0,0) rotate(${s * .9 + tarik * .05}deg)` : buang ? 'translate3d(-125%,0,0) rotate(-16deg)' : `translate3d(${d === 1 ? 9 : 0}%,${-Math.min(d, 3) * 2.4}%,0) rotate(${d === 1 ? 3.4 : s * .9}deg) scale(${1 - Math.min(d, 3) * .055})`;
-      c.style.opacity = d === 0 ? 1 : buang || d > 2 ? 0 : d === 1 ? .75 : .3; c.style.visibility = d > 2 && !buang ? 'hidden' : 'visible'; c.style.pointerEvents = d ? 'none' : ''; t[j].classList.toggle('nyala', j <= i); });
-    const ke = n => { i = (n + N) % N; taro(); }, stop = () => { sentuh = true; clearInterval(timer); el.classList.add('udah'); };
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'geser-lagi'; b.innerHTML = 'Chat berikutnya \u2192'; b.onclick = () => { stop(); ke(i + 1); }; el.append(b);
-    const j = document.createElement('div'); j.className = 'jari'; j.setAttribute('aria-hidden', 'true'); j.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 11V4.500a1.500 1.500 0 013 0V10l5.500 1.200A2 2 0 0119 13.200l-.8 5A3.300 3.300 0 0115 21h-3.500a3 3 0 01-2.400-1.200L5 14.300a1.500 1.500 0 012.300-1.900L9 14"/></svg>Geser'; l.append(j);
-    l.addEventListener('pointerdown', e => { stop(); geser = true; dx = 0; x0 = e.clientX; y0 = e.clientY; });
-    l.addEventListener('pointermove', e => { if (!geser) return; dx = e.clientX - x0; if (Math.abs(dx) > 6) taro(dx, true); });
-    const lepas = () => { if (!geser) return; geser = false; if (dx < -45) ke(i + 1); else if (dx > 45) ke(i - 1); else taro(); };
-    l.addEventListener('pointerup', lepas); l.addEventListener('pointercancel', lepas); l.addEventListener('pointerleave', lepas);
-    l.addEventListener('dragstart', e => e.preventDefault());
-    l.addEventListener('click', e => { if (Math.abs(dx) > 8) { e.stopPropagation(); e.preventDefault(); } }, true);
-    new IntersectionObserver(e => { clearInterval(timer); el.classList.toggle('ajak', e[0].isIntersecting && !sentuh); if (e[0].isIntersecting && !sentuh) timer = setInterval(() => ke(i + 1), 3200); }, { threshold: .6 }).observe(l);
-    taro(0, true); };
-  const tipis = matchMedia('(pointer: coarse), (max-width: 767px)').matches, hp = tipis && location.search.includes('chat=swipe');
-  if (hp) piles.forEach(dek);
-  
-  if (tipis && !hp) piles.forEach(({ el, l, k }) => { const T = k.map(() => { const i = document.createElement('i'); i.className = 'henti-scroll'; el.append(i); return i; });
-    const pasang = () => { const atas = parseFloat(getComputedStyle(l).top) || 0, jarak = el.offsetHeight - l.offsetHeight; T.forEach((x, i) => { x.style.top = jarak * i / (k.length - .65) + 'px'; x.style.scrollMarginTop = atas + 'px'; }); }; pasang(); addEventListener('resize', pasang);
-    new IntersectionObserver(e => document.documentElement.classList.toggle('snap', e[0].isIntersecting)).observe(l); });
   const g = document.querySelector('.gerbang'), maju = document.querySelector('.maju i'); let antri = false;
   const gambar = () => { antri = false; const H = innerHeight;
     maju.style.transform = `scaleX(${jepit(scrollY / (document.documentElement.scrollHeight - H))})`;
-    const r = g.getBoundingClientRect(); if (r.bottom > -H && r.top < H * 1.5) g.style.setProperty('--g', jepit((H * .5 - r.top) / (r.height - H * .28)).toFixed(4));
-    if (!hp) piles.forEach(({ el, l, k, t }) => { const b = el.getBoundingClientRect(); if (b.bottom < -H || b.top > H * 1.6) return;
-      const atas = parseFloat(getComputedStyle(l).top) || 0, p = jepit((atas - b.top) / (b.height - l.offsetHeight)) * (k.length - 1 + .35);
-      k.forEach((c, i) => { const m = i ? jepit((p - i + 1) / .72) : 1, e = mulus(m), z = Math.max(0, p - i - .15), s = i % 2 ? 1 : -1;
-        c.style.transform = `translate3d(${(1 - e) * s * 46}%, ${(1 - e) * 105 - Math.min(z, 3) * 3.2}%, 0) rotate(${(1 - e) * s * 13 + s * .9}deg) scale(${1 - Math.min(z, 3) * .055})`;
-        c.style.opacity = m <= 0 || z > 3 ? 0 : (z ? Math.max(0, 1 - z * .42) : 1); c.style.visibility = m <= 0 || z > 3 ? 'hidden' : 'visible'; });
-      t.forEach((x, i) => x.classList.toggle('nyala', i <= p + .35)); }); };
+    const r = g.getBoundingClientRect(); if (r.bottom > -H && r.top < H * 1.5) g.style.setProperty('--g', jepit((H * .5 - r.top) / (r.height - H * .28)).toFixed(4)); };
   const minta = () => { if (!antri) { antri = true; requestAnimationFrame(gambar); } };
   addEventListener('scroll', minta, { passive: true }); addEventListener('resize', minta); addEventListener('load', minta); gambar();
 
